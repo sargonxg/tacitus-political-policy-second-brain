@@ -192,3 +192,6 @@ specs/93-migration-assessment/reports/*/pre-upgrade.dump
 
 # Local cargo target override (SPEC-150 builds)
 .cargo-target/
+
+# Local agent session logs are not part of the project
+/logs/
