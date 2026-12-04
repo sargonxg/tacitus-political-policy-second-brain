@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - name: Install pinned Rust development toolchain
         run: rustup toolchain install 1.95.0 --profile minimal --component clippy,rustfmt
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, already used by Node contracts
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4, already used by Node contracts
         with:
           node-version: '24'
       - name: Reproduce capsule-only release and cited examples
