@@ -49,6 +49,17 @@ Requires Python3.11+, Node22+ and official Rust1.95.0 with Clippy/rustfmt. No da
 - **Intended deployment:** self-hosted and local-first, with Ollama as the default model path and no paid-provider dependency required for the core workflow.
 - **Current boundary:** architecture and implementation work are present, but clean-host build, startup, ingestion, analysis, review, export, and re-import have not yet been demonstrated together on the current revision.
 
+## Repository map (where engineers should look first)
+
+- `docs/tacitus/LOCAL_CAPSULE_RELEASE.md`: deterministic capsule-only workflow (no DB/model credentials required).
+- `docs/tacitus/policy-mvp.md`: end-to-end intended analyst flow and acceptance boundaries.
+- `src/`: TACITUS integration layer over inherited EdgeQuake services.
+- `scripts/tacitus-stack.mjs`: local stack orchestration commands (`doctor`, `init`, `check`, `build`, `up`).
+- `specs/`: inherited + TACITUS implementation specifications; includes historical design work and large benchmark fixtures.
+- `legacy/` and `audit_ui/`: retained historical material for traceability, not the primary execution path.
+
+This repository intentionally keeps inherited and historical artefacts for provenance. For small-scope local evidence inspection, use the standalone [tacitus-workbench](https://github.com/sargonxg/tacitus-workbench) path first.
+
 ## Intended analyst workflow
 
 1. Create or select an authenticated workspace.
