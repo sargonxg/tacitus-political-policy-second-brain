@@ -35,6 +35,7 @@ sdks/**/bin/
 *.png
 *.jpg
 *.jpeg
+!tacitus-demo/mansion.png
 !specs/017-dry-and-solid-audit/005-edgequake-pipeline/e2e/screenshots/*.png
 !specs/017-dry-and-solid-audit/006-edgequake-query/e2e/screenshots/*.png
 !specs/017-dry-and-solid-audit/007-edgequake-storage/e2e/screenshots/*.png
