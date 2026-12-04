@@ -9,7 +9,7 @@ Explore a policy layer on the upstream EdgeQuake stack, plus a bounded capsule-o
 
 [Setup, code walkthrough, research & verification](TACITUS_GUIDE.md) · [Play the original 8-bit teaching adventure](tacitus-demo/index.html) · [Demo credits](tacitus-demo/CREDITS.md)
 
-![The original House of Evidence teaching adventure; synthetic case, separate from this project’s runtime](https://raw.githubusercontent.com/sargonxg/TACITUS-Knowledge-Pipeline-open/main/tacitus-demo/mansion.png)
+![The original House of Evidence teaching adventure; synthetic case, separate from this project’s runtime](tacitus-demo/mansion.png)
 
 Research: [RAG](https://arxiv.org/abs/2005.11401), [long-context evidence use](https://arxiv.org/abs/2307.03172), [GraphRAG](https://arxiv.org/abs/2404.16130). [What TACITUS borrows, adds and still needs to measure](https://github.com/sargonxg/sargonxg/blob/main/docs/RESEARCH_AND_DESIGN.md).
 <!-- /tacitus-practical-entry -->
@@ -32,33 +32,43 @@ Tacitus Policy Workbench adapts [EdgeQuake](https://github.com/raphaelmansuy/edg
 
 For a smaller standalone local evidence inspector, see the [TACITUS Workbench run guide](https://github.com/sargonxg/tacitus-workbench/blob/main/README.md). Its recorded examples and opt-in pinned-core execution are separate from this full EdgeQuake application. Neither local path establishes a working hosted PRAXIS attachment bridge.
 
-## Run the capsule-only developer workflow
+## Guaranteed local path: capsule-only developer workflow
 
-A reproducible local/cloud-machine path is available for native-v2 creation, strict validation, inspection, layered context and cited documents, with corrected research samples and a separate synthetic authoring example. Start with [the capsule run guide](docs/tacitus/LOCAL_CAPSULE_RELEASE.md).
+This is the **only** local path this repository treats as currently runnable without the full EdgeQuake stack. It creates native-v2 capsules, strict-validates them, inspects layered context, and writes cited review documents. It does **not** start PostgreSQL, the Rust API, the Next.js workbench, Docker, or any model provider.
+
+1. Install prerequisites yourself: Python 3.11+, Node 22+, and official Rust **1.95.0** with Clippy and rustfmt (`rustup toolchain install 1.95.0 --component cargo,clippy,rustfmt`).
+2. From a clean checkout of this repo, pick a **new** output directory (the script refuses to overwrite):
 
 ```bash
 python3 scripts/check-capsule-release.py ../tacitus-capsule-output
 ```
 
-Requires Python3.11+, Node22+ and official Rust1.95.0 with Clippy/rustfmt. No database, model credentials, Docker or Bun are needed for this bounded workflow. The full application status above remains separate.
+3. On success, inspect `receipt.json`, `real-capsules/*-review.txt`, and `workspace/evidence/review.txt` under that output directory.
+
+Step-by-step commands that were actually run in this environment: [docs/TOUR.md](docs/TOUR.md). Design detail: [docs/tacitus/LOCAL_CAPSULE_RELEASE.md](docs/tacitus/LOCAL_CAPSULE_RELEASE.md).
+
+The full-application stack commands below remain **provisional**; end-to-end runtime verification is still unfinished.
 
 ## 30-second read
 
 - **Problem:** policy work combines documents, claims, authority, funding, commitments, chronology, uncertainty, and reviewed judgments; a generic “second brain” rarely preserves all of them.
 - **Approach:** use an existing ingestion and graph stack, then add typed policy objects, source-span context, human review, explicit output modes, and portable capsules.
 - **Intended deployment:** self-hosted and local-first, with Ollama as the default model path and no paid-provider dependency required for the core workflow.
-- **Current boundary:** architecture and implementation work are present, but clean-host build, startup, ingestion, analysis, review, export, and re-import have not yet been demonstrated together on the current revision.
+- **Current boundary:** architecture and implementation work are present, but clean-host build, startup, ingestion, analysis, review, export, and re-import have not yet been demonstrated together on the current revision. Capsule-only checks are a separate, narrower gate.
 
 ## Repository map (where engineers should look first)
 
-- `docs/tacitus/LOCAL_CAPSULE_RELEASE.md`: deterministic capsule-only workflow (no DB/model credentials required).
+- [docs/TOUR.md](docs/TOUR.md): verified capsule-only commands (start here for a local smoke path).
+- `docs/tacitus/LOCAL_CAPSULE_RELEASE.md`: capsule-only workflow contract and release boundaries.
 - `docs/tacitus/policy-mvp.md`: end-to-end intended analyst flow and acceptance boundaries.
-- `src/`: TACITUS integration layer over inherited EdgeQuake services.
-- `scripts/tacitus-stack.mjs`: local stack orchestration commands (`doctor`, `init`, `check`, `build`, `up`).
-- `specs/`: inherited + TACITUS implementation specifications; includes historical design work and large benchmark fixtures.
+- `edgequake/crates/tacitus-*`: TACITUS native crates (`tacitus-core`, `tacitus-capsules`, `tacitus-analysis`, `tacitus-evals`) used by the capsule path.
+- `edgequake/` + `edgequake_webui/`: inherited EdgeQuake API and Next.js workbench (full stack; not covered by capsule receipt).
+- `scripts/check-capsule-release.py` / `scripts/prepare-capsule-workspace.py`: capsule workspace isolation and acceptance driver.
+- `scripts/tacitus-stack.mjs`: intended full-stack orchestration (`doctor`, `init`, `check`, `build`, `up`) — provisional until release gate passes.
+- `specs/`: inherited + TACITUS specifications; includes historical design work and large benchmark fixtures.
 - `legacy/` and `audit_ui/`: retained historical material for traceability, not the primary execution path.
 
-This repository intentionally keeps inherited and historical artefacts for provenance. For small-scope local evidence inspection, use the standalone [tacitus-workbench](https://github.com/sargonxg/tacitus-workbench) path first.
+This repository intentionally keeps inherited and historical artefacts for provenance. For small-scope local evidence inspection without EdgeQuake, use the standalone [tacitus-workbench](https://github.com/sargonxg/tacitus-workbench) path first.
 
 ## Intended analyst workflow
 

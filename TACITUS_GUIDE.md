@@ -8,13 +8,13 @@ Explore a policy layer on the upstream EdgeQuake stack, plus a bounded capsule-o
 
 ## Start with one useful workflow
 
-Use the Rust/toolchain versions in the existing run guide. Cargo is absent from this audit environment; these native commands were not run.
+The guaranteed local path is the capsule-only developer check. Verified commands and a recorded receipt live in [docs/TOUR.md](docs/TOUR.md). Design detail: [docs/tacitus/LOCAL_CAPSULE_RELEASE.md](docs/tacitus/LOCAL_CAPSULE_RELEASE.md).
 
 ```sh
 python3 scripts/check-capsule-release.py ../tacitus-capsule-output
 ```
 
-These application commands are separate from the teaching demo below. Check the recorded results before treating a command as verified. A successful bundle build does not establish provider availability, authenticated ownership or a working hosted deployment.
+Requires Python 3.11+, Node 22+, and Rust 1.95.0 with Clippy/rustfmt. This path does not start the inherited PostgreSQL/API/WebUI stack. A successful capsule receipt is not full-application acceptance, provider availability, authenticated ownership, or a working hosted deployment.
 
 ## How the code fits together
 
@@ -61,3 +61,7 @@ A failure is a remaining release blocker for the affected workflow. A passing lo
 ## Fresh capsule-only verification · 12 November 2026
 
 The documented `scripts/check-capsule-release.py` path was executed with Rust 1.95.0 and Node 24 in a fresh output workspace. Rust tests, Clippy with warnings denied, formatting, examples, Node policy/catalog checks and all three source-linked review examples pass. Their unknown-date requests refuse as required; the fictional example remains clearly synthetic. This verifies the four-crate native-v2 developer path only. Full inherited EdgeQuake/PDFium/WebUI, hosted authorization, provider performance and private App integration remain separate. No data format, native core pin, production service or model configuration was changed.
+
+## Capsule-only re-verification · 4 December 2026
+
+Re-ran `python3 scripts/check-capsule-release.py /tmp/tacitus-capsule-output-verify` with Rust 1.95.0, Cargo 1.95.0, Node v22.23.5, and Python 3.12.3. Exit code 0; receipt status `capsule developer workflow passed` for the three source-linked cases and the synthetic authoring example. Commands and inspection steps: [docs/TOUR.md](docs/TOUR.md). Full EdgeQuake application runtime acceptance was not executed in this pass.
