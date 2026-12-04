@@ -1298,7 +1298,7 @@ Minor: LightRAG query-API parity (074–085), D-30 `eq_rel_type` multigraph arbi
 ### Added
 
 - **LightRAG query-API parity (074–085)** — Mix/local/global grounding, BM25/L2 fusion honesty, Acc honesty freeze.
-- **SPEC-083 first-principles pack** — Defect register, laws, cluster studies, e2e matrix, and roadmap under [`docs/083-improvements/`](docs/083-improvements/README.md) (89 FIXED / 1 RETRACTED).
+- **SPEC-083 first-principles pack** — Defect register, laws, cluster studies, e2e matrix, and roadmap under ``docs/083-improvements/`` (historical path; not present in this checkout) (89 FIXED / 1 RETRACTED).
 - **D-30 multigraph arbiter** — Native EDGE upserts use `(eq_source_id, eq_target_id, eq_rel_type)`; every-boot M092 support SQL adds `eq_rel_type` + `idx_edge_eq_source_target_rel` (checksum-safe: support/ only, not versioned markers).
 - **Merge error surfacing** — Persist messages include the first underlying graph merge cause while keeping GraphMerge classification.
 - **SDK CI / CODEOWNERS** — SDK workflow and ownership gates from the SPEC-083 ops cluster.
@@ -1313,7 +1313,7 @@ Minor: LightRAG query-API parity (074–085), D-30 `eq_rel_type` multigraph arbi
 ### Docs
 
 - Linked SPEC-083 pack from [`docs/README.md`](docs/README.md) and [`docs/index.md`](docs/index.md).
-- Prod eq_* incident runbook: [`docs/083-improvements/INCIDENT-PROD-DIAGNOSIS.md`](docs/083-improvements/INCIDENT-PROD-DIAGNOSIS.md).
+- Prod eq_* incident runbook: ``docs/083-improvements/INCIDENT-PROD-DIAGNOSIS.md`` (historical path; not present in this checkout).
 - **SPEC-001 Acc publish refresh (2026-07-23)** — medical-mid n=200 Acc **statistical tie** (EQ 0.770 / LR 0.779; Δ CI includes 0); fair cold latency **1.02×** (`C1COLD_v1`). Scorecard: [`docs/comparisons/eq-vs-lightrag-acc-bench.md`](docs/comparisons/eq-vs-lightrag-acc-bench.md) · [`publish/latest`](specs/001-benchmark/e2e/artifacts/publish/latest/).
 
 ---
@@ -1869,7 +1869,7 @@ Major feature release since `v0.12.11`. **32 new SQL migrations (046–077)** �
 
 ### Operations
 
-- **CD:** Tag `v0.12.7` triggers [release-docker.yml](.github/workflows/release-docker.yml) → GHCR multi-arch images (`edgequake`, `edgequake-frontend`, `edgequake-postgres`).
+- **CD:** Tag `v0.12.7` triggers `release-docker.yml` (historical path; not present in this checkout) → GHCR multi-arch images (`edgequake`, `edgequake-frontend`, `edgequake-postgres`).
 - **CI:** `make resource-proof` (mock) + `postgres-age-tests` (bootstrap e2e) gates on every PR.
 
 ---
@@ -3389,7 +3389,7 @@ None - all changes are additive or deprecations with backwards compatibility
 - Loading overlay now always appears during workspace/tenant switch, even for empty/fast workspaces
 - Only one toast notification is shown per switch (no duplicates)
 - No notification or reload when selecting the same tenant/workspace
-- See [SDKs documentation](sdks/) and [SDK changelogs](sdks/python/CHANGELOG.md, sdks/typescript/CHANGELOG.md, etc.) for language-specific updates.
+- See [SDKs documentation](sdks/) and [Python SDK changelog](sdks/python/CHANGELOG.md) and sibling SDK changelogs under `sdks/` for language-specific updates.
 
 ---
 
