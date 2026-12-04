@@ -6,7 +6,7 @@ license.workspace = true
 description = "Envelope encryption and redacted secrets for EdgeQuake (SPEC-163)"
 
 [dependencies]
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 base64 = "0.22"
 hex = "0.4"
 rand = "0.8"
