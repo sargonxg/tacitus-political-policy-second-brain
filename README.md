@@ -1,5 +1,7 @@
 # Tacitus Policy Workbench
 
+
+**Verify in ~10 minutes:** [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md)
 <!-- tacitus-practical-entry -->
 ## Purpose, code and a playable introduction
 
