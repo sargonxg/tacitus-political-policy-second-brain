@@ -15,3 +15,7 @@ Then read [LOCAL_CAPSULE_RELEASE.md](./tacitus/LOCAL_CAPSULE_RELEASE.md) and the
 ## Non-claims
 
 A passing capsule check is not a clean-host EdgeQuake MVP acceptance. Full stack release gates remain open.
+
+## CI / workflows
+
+Workflows under `workflows-disabled/` (or similarly disabled Actions) stay **disabled** in this portfolio pass. The supported local claim is `demo_capsule.sh`, not a full hosted CI matrix.

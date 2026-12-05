@@ -184,3 +184,18 @@ Do not process classified, privileged, protected, personnel, clinical, or otherw
 ## Attribution and license
 
 The retained EdgeQuake code and TACITUS modifications are distributed under the Apache License 2.0; see [LICENSE](LICENSE) and [UPSTREAM.md](UPSTREAM.md). Compatibility with private or unpublished PRAXIS schemas is not claimed.
+
+## Size map (why large trees remain)
+
+Approximate on-disk sizes in this clone (portfolio hygiene; not a delete plan):
+
+| Path | Approx size | Why retained |
+| --- | --- | --- |
+| `specs/` | 163M | Design/spec provenance for capsules and product ideas |
+| `articles/` | 128M | Long-form research writing retained for citation/history |
+| `legacy/` | 32M | Prior stack artefacts for archaeology |
+| `audit_ui/` | 14M | Local audit UI experiments |
+| repository | 656M | Full lab checkout |
+
+Supported inspect path remains capsule-only: [docs/GOLDEN_PATH.md](docs/GOLDEN_PATH.md) (`bash scripts/demo_capsule.sh`). Mass deletion of `specs/` or `articles/` is out of scope.
+
