@@ -56,6 +56,8 @@ The full-application stack commands below remain **provisional**; end-to-end run
 - **Intended deployment:** self-hosted and local-first, with Ollama as the default model path and no paid-provider dependency required for the core workflow.
 - **Current boundary:** architecture and implementation work are present, but clean-host build, startup, ingestion, analysis, review, export, and re-import have not yet been demonstrated together on the current revision. Capsule-only checks are a separate, narrower gate.
 
+[Why this repo](docs/ADVANTAGE.md)
+
 ## Repository map (where engineers should look first)
 
 - [docs/TOUR.md](docs/TOUR.md): verified capsule-only commands (start here for a local smoke path).
