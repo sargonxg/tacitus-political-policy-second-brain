@@ -5,6 +5,8 @@ This lab shows how TACITUS policy objects (claims, review receipts, capsules) ca
 ## Inspect first
 
 ```sh
+bash scripts/demo_capsule.sh
+# equivalent:
 python3 scripts/check-capsule-release.py /tmp/tacitus-capsule-output-$(date +%s)
 ```
 
