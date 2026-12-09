@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          allowed = {"describe", "it", "test", "expect", "beforeEach", "afterEach", "beforeAll", "afterAll"}
+          allowed = {"describe", "it", "test", "expect", "beforeEach", "afterEach", "beforeAll", "afterAll", "vi"}
           changed = 0
           for path in sorted(Path("src").rglob("*.test.ts")):
               raw = path.read_bytes()
