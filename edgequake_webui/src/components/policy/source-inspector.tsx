@@ -2,13 +2,20 @@
 import { useEffect, useState } from "react";
 import { policy, type Span, type SourceDetail } from "@/lib/api/policy";
 
-export function SourceInspector({
-  span,
-  onClose,
-}: {
+type SourceInspectorProps = {
   span: Span;
   onClose: () => void;
-}) {
+};
+
+export function SourceInspector(props: SourceInspectorProps) {
+  // A different source/version/span must never display the prior passage or draft metadata.
+  const { span } = props;
+  const key = JSON.stringify([span.source, span.text_hash, span.start, span.end,
+    span.locator, span.original_language, span.translation]);
+  return <SourceInspectorVersion key={key} {...props} />;
+}
+
+function SourceInspectorVersion({ span, onClose }: SourceInspectorProps) {
   const [data, setData] = useState<{
     source: SourceDetail;
     passage: string;
@@ -25,20 +32,7 @@ export function SourceInspector({
   const [validFrom, setValidFrom] = useState("");
   const [validUntil, setValidUntil] = useState("");
   useEffect(() => {
-    setPublished(
-      data?.source.published_at == null ? "" : String(data.source.published_at),
-    );
-    setValidFrom(
-      data?.source.valid_from == null ? "" : String(data.source.valid_from),
-    );
-    setValidUntil(
-      data?.source.valid_until == null ? "" : String(data.source.valid_until),
-    );
-  }, [data]);
-  useEffect(() => {
     let alive = true;
-    setData(null);
-    setError("");
     policy
       .inspect(span)
       .then((value) => {
@@ -49,6 +43,9 @@ export function SourceInspector({
           setLanguage(value.source.language);
           setRights(value.source.redistributable);
           setLicense(value.source.license ?? "");
+          setPublished(value.source.published_at == null ? "" : String(value.source.published_at));
+          setValidFrom(value.source.valid_from == null ? "" : String(value.source.valid_from));
+          setValidUntil(value.source.valid_until == null ? "" : String(value.source.valid_until));
         }
       })
       .catch((e) => {

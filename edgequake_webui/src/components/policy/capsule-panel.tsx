@@ -28,10 +28,9 @@ export function CapsulePanel({
   const [include, setInclude] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [preview, setPreview] = useState<{
-    preview_hash: string;
-    files: Record<string, string>;
-    warning: string;
+  const [previewReceipt, setPreviewReceipt] = useState<{
+    selectionKey: string;
+    result: { preview_hash: string; files: Record<string, string>; warning: string };
   } | null>(null);
   useEffect(() => {
     let alive = true;
@@ -59,12 +58,13 @@ export function CapsulePanel({
     evidence_mode: include ? "evidence_included" : "references_only",
   };
   const key = JSON.stringify(selection);
-  useEffect(() => setPreview(null), [key]);
+  // A late response from a different selection cannot authorize export.
+  const preview = previewReceipt?.selectionKey === key ? previewReceipt.result : null;
   async function inspect() {
     setBusy(true);
     setMessage("");
     try {
-      setPreview(await policy.preview(selection));
+      setPreviewReceipt({ selectionKey: key, result: await policy.preview(selection) });
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Preview failed");
     } finally {

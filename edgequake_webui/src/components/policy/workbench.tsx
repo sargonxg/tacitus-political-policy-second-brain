@@ -26,6 +26,11 @@ function cutoff(value: string) {
 }
 
 export function PolicyWorkbench() {
+  const { selectedTenantId, selectedWorkspaceId } = useTenantStore();
+  return <PolicyWorkbenchScope key={JSON.stringify([selectedTenantId, selectedWorkspaceId])} />;
+}
+
+function PolicyWorkbenchScope() {
   const { selectedTenantId, selectedWorkspaceId, _hasHydrated } =
     useTenantStore();
   const cache = useQueryClient();
@@ -47,21 +52,6 @@ export function PolicyWorkbench() {
   const [methodScope, setMethodScope] = useState("");
   const [failure, setFailure] = useState("");
   const [rationale, setRationale] = useState("");
-  useEffect(() => {
-    setDocuments([]);
-    setMethods([]);
-    setConfirmed(false);
-    setJob(null);
-    setSpan(null);
-    setError("");
-    setQuestion("");
-    setDescription("");
-    setMethodScope("");
-    setFailure("");
-    setRationale("");
-    setKnown("");
-    setValid("");
-  }, [selectedTenantId, selectedWorkspaceId]);
   const docs = useQuery({
     queryKey: ["policy-documents", ...scope],
     queryFn: () => getDocuments({ page_size: 100 }),

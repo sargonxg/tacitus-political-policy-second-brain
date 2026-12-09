@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { policy, type Span } from "@/lib/api/policy";
 import { useTenantStore } from "@/stores/use-tenant-store";
@@ -35,11 +35,6 @@ function PolicyGraphView() {
       : undefined,
     valid_at: valid ? Math.floor(new Date(valid).getTime() / 1000) : undefined,
   };
-  useEffect(() => {
-    setSpan(null);
-    setReason("");
-    setError("");
-  }, [selectedTenantId, selectedWorkspaceId]);
   const query = useQuery({
     queryKey: ["policy-graph", selectedTenantId, selectedWorkspaceId, filter],
     queryFn: () => policy.graph(filter),
