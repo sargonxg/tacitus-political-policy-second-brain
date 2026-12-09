@@ -85,7 +85,32 @@ jobs:
       - run: npm install --global pnpm@10.13.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm build
-      - run: pnpm audit --audit-level=high
+      - name: Frontend lint
+        id: lint
+        continue-on-error: true
+        run: pnpm lint
+      - name: Frontend tests
+        id: tests
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm test
+      - name: Frontend build
+        id: build
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm build
+      - name: Frontend security audit
+        id: audit
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm audit --audit-level=high
+      - name: Require all frontend gates
+        if: always()
+        env:
+          LINT: ${{ steps.lint.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+        run: |
+          printf 'lint=%s tests=%s build=%s audit=%s\n' "$LINT" "$TESTS" "$BUILD" "$AUDIT"
+          test "$LINT" = success && test "$TESTS" = success && test "$BUILD" = success && test "$AUDIT" = success
