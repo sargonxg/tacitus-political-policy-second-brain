@@ -43,9 +43,22 @@ jobs:
               raise SystemExit(f"Expected 38 affected tests, got {changed}")
           print(f"Migrated {changed} files, no test bodies changed")
           PY
-          echo TEST_PATCH_BEGIN
-          git diff --no-color -- src
-          echo TEST_PATCH_END
+          echo TEST_CONTENT_BEGIN
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          for name in subprocess.check_output(["git", "diff", "--name-only", "--", "src"], text=True).splitlines():
+              # Git paths are relative to the repository root.
+              path = Path(name.removeprefix("edgequake_webui/"))
+              raw = path.read_bytes()
+              old = subprocess.check_output(["git", "show", f"HEAD:edgequake_webui/{path}"])
+              def blob(data):
+                  return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+              if raw != old.replace(b"bun:test", b"vitest"):
+                  raise SystemExit(f"Unexpected edit: {path}")
+              print(json.dumps({"path": "edgequake_webui/" + str(path), "old": blob(old), "new": blob(raw), "content": raw.decode("utf-8")}, ensure_ascii=True))
+          PY
+          echo TEST_CONTENT_END
       - run: npm install --global pnpm@10.13.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
