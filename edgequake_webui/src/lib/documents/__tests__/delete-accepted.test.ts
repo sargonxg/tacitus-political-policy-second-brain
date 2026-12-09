@@ -2,7 +2,7 @@
  * Async delete admit: HTTP success with accepted=true must not be treated as
  * terminal failure (timeout) — WS DeletionCompleted is SSOT.
  */
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import type { DeleteDocumentAccepted } from "@/lib/api/edgequake/documents";
 
 describe("deleteDocument accepted response", () => {

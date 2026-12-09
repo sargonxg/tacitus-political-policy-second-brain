@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_VISION_CHART_SYSTEM_PROMPT,
   DEFAULT_VISION_IMAGE_SYSTEM_PROMPT,

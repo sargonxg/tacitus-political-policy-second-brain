@@ -1,7 +1,7 @@
 /**
  * Unit tests for document list sort SSOT.
  */
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import type { Document } from "@/types";
 import {
   ariaSortForColumn,

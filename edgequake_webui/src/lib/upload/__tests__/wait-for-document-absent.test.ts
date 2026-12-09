@@ -1,7 +1,7 @@
 /**
  * SPEC-086 ops: Replace must wait until the old row is gone from RQ cache.
  */
-import { describe, expect, it, vi } from "bun:test";
+import { describe, expect, it, vi } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
 import { waitForDocumentAbsent } from "@/lib/upload/wait-for-document-absent";
 

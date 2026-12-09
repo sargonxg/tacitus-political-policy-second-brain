@@ -57,7 +57,8 @@ function fillGaps(
   }>,
   defaults: { provider: string; model: string },
 ): ResolvedProviderModel {
-  let { provider, model, source } = won;
+  let { provider, model } = won;
+  const { source } = won;
   for (const layer of layers) {
     if (!provider) {
       const p = nonEmpty(layer.provider);

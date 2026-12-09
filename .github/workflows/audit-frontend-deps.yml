@@ -1,0 +1,44 @@
+name: Resolve remaining high frontend dependency findings
+on:
+  push:
+    branches: [audit/source-build-acceptance]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: edgequake_webui
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.13.1
+      - name: Resolve supported patch lines
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const p=JSON.parse(readFileSync('package.json','utf8'));
+          Object.assign(p.pnpm.overrides,{
+            'minimatch>brace-expansion': '5.0.11',
+            'browserslist': '^4.28.7',
+            'source-map-js': '^1.2.2',
+            '@vue/server-renderer': '^3.5.42',
+            'zod@4': '^4.6.6',
+            'jsdom>undici': '^8.12.2'
+          });
+          writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+          pnpm install --lockfile-only --no-frozen-lockfile
+          echo DEPENDENCY_PATCH_BEGIN
+          git diff --no-color -- package.json pnpm-lock.yaml
+          echo DEPENDENCY_PATCH_END
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm audit --audit-level=high

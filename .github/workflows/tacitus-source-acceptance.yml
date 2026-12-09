@@ -1,0 +1,116 @@
+name: Integrated application source acceptance
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'edgequake/**'
+      - 'edgequake_webui/**'
+      - 'scripts/tacitus-*'
+      - '.github/workflows/tacitus-source-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'edgequake/**'
+      - 'edgequake_webui/**'
+      - 'scripts/tacitus-*'
+      - '.github/workflows/tacitus-source-acceptance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tacitus-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  launcher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify isolated launcher and real Compose parsing
+        run: |
+          node --test scripts/tacitus-stack.test.mjs
+          node scripts/tacitus-stack.mjs init local
+          node scripts/tacitus-stack.mjs check
+      - name: Remove ephemeral configuration
+        if: always()
+        run: rm -f .tacitus/stack/config.json .tacitus/stack/compose.json .tacitus/stack/empty.env
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SQLX_OFFLINE: 'true'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.95.0'
+          components: rustfmt, clippy
+      - name: Verify API compilation
+        working-directory: edgequake
+        run: cargo check --locked -p edgequake-api --features postgres
+      - name: Run existing provider and tenant boundary tests
+        working-directory: edgequake
+        run: |
+          set -euo pipefail
+          cargo test --locked -p edgequake-api --features postgres --test tacitus_provider_policy
+          cargo test --locked -p edgequake-api --features postgres creator_membership_tests
+          cargo test --locked -p edgequake-api --features postgres domain_graph_filter_tests
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_AUTH_ENABLED: 'true'
+      NEXT_PUBLIC_DISABLE_DEMO_LOGIN: 'true'
+      NEXT_PUBLIC_API_URL: 'http://localhost:8080'
+    defaults:
+      run:
+        working-directory: edgequake_webui
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.13.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - name: Frontend lint
+        id: lint
+        continue-on-error: true
+        run: pnpm lint
+      - name: Frontend tests
+        id: tests
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm test
+      - name: Frontend build
+        id: build
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm build
+      - name: Frontend security audit
+        id: audit
+        if: always() && steps.lint.outcome != 'skipped'
+        continue-on-error: true
+        run: pnpm audit --audit-level=high
+      - name: Require all frontend gates
+        if: always()
+        env:
+          LINT: ${{ steps.lint.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+        run: |
+          printf 'lint=%s tests=%s build=%s audit=%s\n' "$LINT" "$TESTS" "$BUILD" "$AUDIT"
+          test "$LINT" = success && test "$TESTS" = success && test "$BUILD" = success && test "$AUDIT" = success

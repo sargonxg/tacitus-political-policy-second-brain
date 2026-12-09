@@ -2,7 +2,7 @@
  * SPEC-143 — Reading-line math (U-143 scroll helpers).
  */
 
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import {
   pageAtReadingLine,
   READING_LINE_INSET_PX,

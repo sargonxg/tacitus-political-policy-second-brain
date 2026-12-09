@@ -2,7 +2,7 @@
  * SPEC-143 — Controller lock + directional publish unit tests (U-143-02).
  */
 
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { shouldAcceptPageUpdate } from '../use-page-sync-controller';
 import {
   followMarkdown,

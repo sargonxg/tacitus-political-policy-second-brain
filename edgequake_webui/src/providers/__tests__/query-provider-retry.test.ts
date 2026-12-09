@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { retryDelay, retryPolicy } from "../../providers/query-provider";
 
 describe("GH-400 query retry for read_path_busy", () => {

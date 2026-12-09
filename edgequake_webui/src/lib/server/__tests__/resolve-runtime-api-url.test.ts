@@ -1,7 +1,7 @@
 /**
  * SPEC-021 P-G13 — runtime API URL injection for browser vs server.
  */
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it } from "vitest";
 import { resolveRuntimeApiUrlForInjection } from "../resolve-runtime-api-url";
 
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;

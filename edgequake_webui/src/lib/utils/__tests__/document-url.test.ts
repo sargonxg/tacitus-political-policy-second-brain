@@ -4,7 +4,7 @@
  * @implements SPEC-033 Phase 2 acceptance criteria
  */
 
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { buildDocumentCitationUrl, buildDocumentPageUrl, formatChunkPageBadge } from '../document-url';
 
 describe('buildDocumentPageUrl', () => {

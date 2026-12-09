@@ -167,8 +167,7 @@ export function EnhancedStatusBadge({
         {queryReady ? (
           compact ? (
             <span data-testid="status-badge">
-              Ready
-              <ServingFenceBadge queryReady={true} visuallyHidden />
+              <ServingFenceBadge queryReady={true} />
             </span>
           ) : (
             <>
@@ -193,8 +192,7 @@ export function EnhancedStatusBadge({
             <ServingFenceBadge queryReady={false} />
           </>
         )}
-        {/* Visually compose full label for screen readers via aria-label; keep text scannable */}
-        <span className="sr-only">{label}</span>
+        {/* The parent aria-label already exposes pipeline and fence status. */}
       </Badge>
     );
   }

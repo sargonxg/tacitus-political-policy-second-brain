@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   FOCUS_STRIP_MAX_REM,
   LAYOUT_MODE_STORAGE_KEY,

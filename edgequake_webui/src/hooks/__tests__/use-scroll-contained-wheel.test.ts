@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { SCROLL_CONTAINED_LIST_CLASS } from "@/hooks/use-scroll-contained-wheel";
 
 describe("use-scroll-contained-wheel", () => {

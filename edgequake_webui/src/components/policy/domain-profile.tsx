@@ -1,26 +1,29 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { policy, type OntologyRegistry } from "@/lib/api/policy";
 
-export function DomainProfile({
-  data,
-  selected,
-  onSelect,
-  onApplied,
-}: {
+type DomainProfileProps = {
   data: OntologyRegistry;
   selected: string;
   onSelect: (id: string) => void;
   onApplied: () => Promise<unknown>;
-}) {
+};
+
+export function DomainProfile(props: DomainProfileProps) {
+  // Confirmation applies only to the selected vocabulary and registry revision.
+  return <DomainProfileForm key={JSON.stringify([props.selected, props.data.registry_digest])} {...props} />;
+}
+
+function DomainProfileForm({
+  data,
+  selected,
+  onSelect,
+  onApplied,
+}: DomainProfileProps) {
   const [confirmed, setConfirmed] = useState(false);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const pack = data.registry.packs.find((p) => p.id === selected);
-  useEffect(() => {
-    setConfirmed(false);
-    setMessage("");
-  }, [selected]);
   async function apply() {
     if (!pack || !confirmed || pending) return;
     setPending(true);

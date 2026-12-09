@@ -1,7 +1,7 @@
 /**
  * SPEC-123 model priority mirror tests (LLM / embedding / vision LLM).
  */
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   effectiveEmbeddingFromWorkspace,
   effectiveLlmFromWorkspace,

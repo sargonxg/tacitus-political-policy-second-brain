@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   DOCUMENT_TABLE_COL_PERCENTS,
   documentTableColPercentSum,

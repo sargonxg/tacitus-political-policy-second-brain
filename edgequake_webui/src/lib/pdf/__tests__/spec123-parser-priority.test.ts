@@ -1,7 +1,7 @@
 /**
  * SPEC-123 WebUI inviolable gates (bun unit — LAW-123-7).
  */
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import {
   formatServerDefaultPdfParserLabel,
   formatWorkspaceDefaultPdfParserLabel,

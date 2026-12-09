@@ -6,18 +6,13 @@ import {
 } from "../client";
 
 describe("serverRootClient (UI-DRY-003)", () => {
-  const originalApiUrl = process.env.EDGEQUAKE_API_URL;
-
   beforeEach(() => {
-    process.env.EDGEQUAKE_API_URL = "http://backend.test:8080";
+    vi.stubEnv("EDGEQUAKE_API_URL", "http://backend.test:8080");
+    vi.stubEnv("NEXT_PUBLIC_API_URL", undefined);
   });
 
   afterEach(() => {
-    if (originalApiUrl === undefined) {
-      delete process.env.EDGEQUAKE_API_URL;
-    } else {
-      process.env.EDGEQUAKE_API_URL = originalApiUrl;
-    }
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 
@@ -28,7 +23,7 @@ describe("serverRootClient (UI-DRY-003)", () => {
   });
 
   it("resolveServerRootUrl returns relative path when no base configured", () => {
-    delete process.env.EDGEQUAKE_API_URL;
+    vi.stubEnv("EDGEQUAKE_API_URL", undefined);
     expect(resolveServerRootUrl("/ready")).toBe("/ready");
   });
 
