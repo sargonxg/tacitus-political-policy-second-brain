@@ -1,0 +1,43 @@
+name: Resolve critical frontend dependency upgrades
+on:
+  push:
+    branches: [audit/source-build-acceptance]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: edgequake_webui
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.13.1
+      - name: Resolve compatible patches using package manager
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const p=JSON.parse(readFileSync('package.json','utf8'));
+          p.dependencies.next='16.4.1';
+          p.dependencies.axios='^1.20.0';
+          p.dependencies.dompurify='^3.5.0';
+          p.devDependencies['@next/playwright']='16.4.1';
+          p.devDependencies['eslint-config-next']='16.4.1';
+          p.devDependencies.vite='7.3.7';
+          Object.assign(p.pnpm.overrides,{'cross-spawn': '^7.1.1','follow-redirects':'^1.16.2','postcss':'>=8.5.18','sharp':'>=0.35.5','js-yaml':'4.3.2','vite':'>=7.3.7'});
+          p.overrides['follow-redirects']='^1.16.2';
+          writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+          pnpm install --lockfile-only --no-frozen-lockfile
+          echo DEPENDENCY_PATCH_BEGIN
+          git diff --no-color -- package.json pnpm-lock.yaml
+          echo DEPENDENCY_PATCH_END
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm audit --audit-level=high
