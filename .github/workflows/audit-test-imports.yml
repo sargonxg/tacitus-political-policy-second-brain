@@ -53,7 +53,7 @@ jobs:
               raw = path.read_bytes()
               old = subprocess.check_output(["git", "show", f"HEAD:edgequake_webui/{path}"])
               def blob(data):
-                  return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+                  return hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
               if raw != old.replace(b"bun:test", b"vitest"):
                   raise SystemExit(f"Unexpected edit: {path}")
               print(json.dumps({"path": "edgequake_webui/" + str(path), "old": blob(old), "new": blob(raw), "content": raw.decode("utf-8")}, ensure_ascii=True))
