@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import {
   DEGRADED_HEALTH_POLL_MS,
   HEALTH_DETAILS_MIN_MS,

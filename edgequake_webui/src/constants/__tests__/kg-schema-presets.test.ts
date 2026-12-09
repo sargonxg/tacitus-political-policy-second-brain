@@ -7,7 +7,7 @@ import {
   filterEdgesForVocabulary,
   getKgSchemaPreset,
 } from '@/constants/kg-schema-presets';
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 
 describe('SPEC-114 / 114b kg-schema-presets', () => {
   it('general entities match Rust default_entity_types()', () => {

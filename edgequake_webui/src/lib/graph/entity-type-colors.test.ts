@@ -1,7 +1,7 @@
 /**
  * @implements SPEC-102 / FEAT-102 — resolver + hex contract
  */
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import {
   ENTITY_TYPE_COLORS,
   MAX_ENTITY_TYPE_COLORS,

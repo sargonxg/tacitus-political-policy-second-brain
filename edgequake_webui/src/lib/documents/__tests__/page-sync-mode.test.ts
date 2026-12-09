@@ -2,7 +2,7 @@
  * SPEC-143 — Page sync mode storage + helpers.
  */
 
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_PAGE_SYNC_MODE,
   followMarkdown,

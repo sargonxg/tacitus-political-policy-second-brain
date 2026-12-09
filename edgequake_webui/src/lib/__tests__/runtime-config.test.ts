@@ -1,7 +1,7 @@
 /**
  * SPEC-020 / FIX-DEV-PROXY — runtime config dev vs prod API URL resolution.
  */
-import { afterEach, describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   getRuntimeApiBaseUrl,
   getRuntimeConfig,

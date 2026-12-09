@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { getQueryModeMeta, QUERY_MODE_META } from "@/lib/query/query-mode-meta";
 import type { QueryMode } from "@/types/query";
 

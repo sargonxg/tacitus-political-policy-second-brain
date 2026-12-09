@@ -1,7 +1,7 @@
 /**
  * Unit coverage for ModelPickerPanel helpers + provider subtitles.
  */
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import {
   formatModelFullId,
   parseModelFullId,

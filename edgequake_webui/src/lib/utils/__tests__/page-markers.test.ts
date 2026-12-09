@@ -2,7 +2,7 @@
  * SPEC-143 — Unit tests for page marker parse / inject (U-143-01 / U-143-03).
  */
 
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { marked, type Token, type Tokens } from 'marked';
 import {
   extractPageMarkdown,

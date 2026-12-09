@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   INTAKE_STRIP_MAX_DVH,
   INTAKE_STRIP_MAX_REM,

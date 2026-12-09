@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { readPathBusyHint } from "../document-error-alert";
 
 describe("GH-400 readPathBusyHint", () => {
